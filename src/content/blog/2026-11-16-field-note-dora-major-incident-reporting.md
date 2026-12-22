@@ -1,30 +1,22 @@
 ---
-title: "Field note #XX — DORA major incident reporting playbook lands with per-cycle KPI/KRI metrics"
-description: "Twenty-fifth field note from the SecOps-NG Digital Commons: the DORA major incident reporting playbook now declares and stamps its per-cycle KPI/KRI metrics across initial, intermediate, and final regulator notification steps."
+title: "DORA major incident reporting playbook now declares and stamps its metrics"
+description: "The DORA major incident reporting playbook reported against regulator deadlines but measured nothing. Its notification steps and its archive step now declare three metrics and stamp them on every reporting cycle."
 pubDate: 2026-11-16
 author: "The SecOps-NG commons"
-tags: ["shipping-update", "dora", "kpi", "kri", "incident-reporting", "framework"]
+tags: ["field-note", "dora", "kpi", "kri", "incident-reporting", "framework"]
 ---
 
-The DORA major incident reporting playbook now declares and stamps its per-cycle KPI/KRI metrics across initial, intermediate, and final regulator notification steps. Operators can track statutory deadline compliance against Delegated Regulation (EU) 2025/301 Art. 5 bounds directly in compiled runtimes.
+The `dora_major_incident_reporting` playbook now declares and stamps its per-cycle metrics (PR #1069). Before this change it reported against regulator deadlines but measured nothing: it had no metric references, and no primitive returned a metric stamp.
 
-## What landed
+Three metrics are now attached, each to the step that produces what it reads:
 
-- [PR #1069](https://github.com/secops-ng/secops-ng-framework/pull/1069) — DORA major incident reporting playbook with per-cycle KPI/KRI metrics. The playbook declares `kpi.notification_sla_compliance@v1`, `kri.regulator_notification_overrun@v1`, and `kpi.timeline_completeness@v1` across notification authority initial, intermediate, and final steps, measured against Delegated Regulation (EU) 2025/301 Art. 5 `due_at`.
+- The initial, intermediate and final notification steps declare `kpi.notification_sla_compliance@v1` and `kri.regulator_notification_overrun@v1`. Both read whether each report was submitted within its deadline under Article 5 of Commission Delegated Regulation (EU) 2025/301.
+- The close-and-archive step declares `kpi.timeline_completeness@v1`, read from the archive that closes the cycle.
 
-## Why this matters for an operator
+Each primitive returns the metrics it stamps, and a stamp is always one its step declares.
 
-Operators running DORA-regulated organisations can now measure how close each report lands to its statutory wall. The playbook provides a structured compliance alignment across the three notification steps, enabling operators to track deadline compliance in real time rather than retrospectively.
+For operators, a run of the playbook now records, for each reporting cycle, whether every report met its statutory deadline and whether the timeline was closed. The references sit on the playbook. They do not reach the compiled workflow bodies, so the three reference targets changed only in their mirrored playbook copies.
 
-## Where the artifacts live
+One question is left open. Whether this playbook should also stamp the DORA latency metrics is tracked in [issue #1071](https://github.com/secops-ng/secops-ng-framework/issues/1071).
 
-- `content/` in `secops-ng-framework` — the DORA major incident reporting playbook with stamped KPI/KRI metrics keyed to framework primitives
-- [`secops-ng-framework`](https://github.com/secops-ng/secops-ng-framework) — PR #1069 merged
-- [`secops-ng-website`](https://github.com/secops-ng/secops-ng-website) — this note and the ones that preceded it
-- [`github.com/secops-ng`](https://github.com/secops-ng) — the issues, the kanban, the auto-generated roadmap
-
-## The metrics property
-
-Each step stamps what it measures, and every stamp is a subset of its step's `metric_refs`, which the playbook declares. The three metrics — `kpi.notification_sla_compliance@v1`, `kri.regulator_notification_overrun@v1`, and `kpi.timeline_completeness@v1` — give operators visibility into how each report aligns with its statutory deadline. Only the mirrored playbooks change, because refs don't reach the compiled bodies.
-
-What remains is the continuing build-out of the DORA leg of the second axis, which will follow the same substrate shape.
+https://github.com/secops-ng/secops-ng-framework/pull/1069

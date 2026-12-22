@@ -1,30 +1,19 @@
 ---
-title: "Field note #XX — NIS2 operational incident-handling rulebooks crosswalk lands in the framework"
-description: "Twentieth field note from the SecOps-NG Digital Commons: the NIS2 operational incident-handling rulebooks crosswalk lands as a CORE artifact, providing structured compliance alignment across NIS2 Rulebooks 0–8 for incident response."
+title: "NIS2 incident-handling rulebooks crosswalk lands in the framework"
+description: "The framework now maps each of the nine NIS2 operational incident-handling rulebooks, section by section, to the playbooks that exercise it, and records the one rulebook with no playbook counterpart as an explicit gap."
 pubDate: 2026-11-09
 author: "The SecOps-NG commons"
-tags: ["shipping-update", "nis2", "crosswalk", "incident-response", "framework"]
+tags: ["field-note", "nis2", "crosswalk", "incident-response", "framework"]
 ---
 
-The NIS2 operational incident-handling rulebooks crosswalk lands as a CORE artifact in the framework, providing structured compliance alignment across NIS2 Rulebooks 0–8. Operators can now align their incident response with each rulebook for structured compliance.
+The framework now carries a crosswalk to the NIS2 operational incident-handling rulebooks (PR #1040). The Luxembourg NIS2 competent authorities and CSIRTs publish *Operational guidance for incident handling* as nine rulebooks under CC BY 4.0, in the [`nis2-rulebooks`](https://github.com/nis2-rulebooks/nis2-rulebooks) repository. Rulebook 0 covers triage and routing, and Rulebooks 1 to 8 each cover one incident class. The guidance is prose for a responder. The crosswalk says, for each section of each rulebook, which of our playbooks exercise it.
 
-## What landed
+The mapping lives in `content/mappings/nis2/incident-handling-rulebooks.yaml`, with a walkthrough beside it in `incident-handling-rulebooks.md`. Each rulebook has seven sections: detection, containment, investigation, remediation, evidence, post-incident and communication. Each section either names the playbooks that cover it or carries a note saying what no shipped playbook performs. The mapping is pinned to version 1.0 of the guidance, dated 28 September 2026, so a later upstream revision arrives as a deliberate refresh. The entries paraphrase the source as pointers. They are not legal interpretation.
 
-- [PR #1060](https://github.com/secops-ng/secops-ng-framework/pull/1060) — NIS2 operational incident-handling rulebooks crosswalk CORE. Every rulebook entry is now reachable from framework primitives, enabling operators to align incident response with NIS2 Rulebooks 0–8.
+One rulebook is recorded as the gap it is. Rulebook 6, insider threat, has no playbook counterpart. Four playbooks overlap it in part, and the request for a dedicated one is open as [issue #1009](https://github.com/secops-ng/secops-ng-framework/issues/1009).
 
-## Why this matters for an operator
+A test guards the mapping. It checks that all nine rulebooks are present in order, that every section maps to a playbook or names a gap, that every playbook reference resolves, and that the pinned revision is recorded.
 
-Operators running NIS2-regulated organisations can now measure their incident response coverage against each of the eight rulebooks. The crosswalk provides a direct mapping from framework artefacts to rulebook entries, moving the mapping out of spreadsheets and onto a community‑governed substrate.
+For operators, the use is direct: pick the rulebook for the incident in front of you, open its entry, and compile the playbooks it names into the orchestrator you run.
 
-## Where the artifacts live
-
-- `content/mappings/` in `secops-ng-framework` — the NIS2 rulebook mappings keyed to framework primitives
-- [`secops-ng-framework`](https://github.com/secops-ng/secops-ng-framework) — PR #1060 merged
-- [`secops-ng-website`](https://github.com/secops-ng/secops-ng-website) — this note and the ones that preceded it
-- [`github.com/secops-ng`](https://github.com/secops-ng) — the issues, the kanban, the auto-generated roadmap
-
-## The crosswalk property
-
-Every rulebook entry in the crosswalk resolves to a framework primitive via `control_ref`, and every framework primitive has at least one rulebook entry referencing it. A resolver pass gated this merge: merges that drift off the substrate fail on dangling references.
-
-What remains is the continuing build-out of the defensive‑technique axis and the CRA leg of the second axis, which will follow the same substrate shape.
+https://github.com/secops-ng/secops-ng-framework/pull/1040
